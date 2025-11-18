@@ -1,0 +1,215 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fce4ec; /* Hồng nhạt */
+    color: #333;
+    text-align: center;
+    overflow: hidden; /* Ngăn cuộn trang nếu flipbook lớn hơn viewport */
+    position: relative;
+}
+
+.background-decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('a9.jpg'); /* Đảm bảo đường dẫn đúng */
+    background-size: cover;
+    opacity: 0.7;
+    z-index: 0;
+}
+
+.birthday-container {
+    position: relative;
+    z-index: 1; /* Đảm bảo nội dung hiển thị trên nền */
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-width: 90vw; /* Giới hạn chiều rộng */
+    box-sizing: border-box;
+}
+
+h1 {
+    color: #ff6f91; /* Hồng đậm */
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+/* Flipbook Styles */
+.flipbook-wrapper {
+    perspective: 1500px; /* Thêm phối cảnh cho hiệu ứng 3D */
+    margin: 30px auto;
+    width: 600px; /* Kích thước cuốn sách */
+    height: 450px;
+    position: relative;
+    user-select: none; /* Không cho chọn chữ/ảnh */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.flipbook {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    backface-visibility: hidden; /* Ẩn mặt sau khi lật */
+    transform-origin: left center; /* Điểm xoay */
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    border-radius: 5px;
+    opacity: 0; /* Mặc định ẩn tất cả */
+    pointer-events: none; /* Mặc định không cho tương tác */
+}
+
+.page.active {
+    opacity: 1;
+    transform: rotateY(0deg);
+    z-index: 10; /* Đảm bảo trang hiện tại nằm trên */
+    pointer-events: all; /* Cho phép tương tác với trang hiện tại */
+}
+
+.page.hidden-left { /* Trang đã lật qua bên trái */
+    transform: rotateY(-180deg);
+    opacity: 0;
+    z-index: 1; /* Đẩy xuống dưới */
+    pointer-events: none;
+}
+
+.page h2 {
+    color: #845ef7; /* Tím */
+    font-size: 1.5em;
+    margin-bottom: 15px;
+}
+
+.page img {
+    max-width: 60%;
+    max-height: 50%; /* Giới hạn chiều cao của ảnh */
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+margin-bottom: 15px;
+}
+
+.page p {
+    font-size: 1em;
+    margin-top: 10px;
+    color: #666;
+}
+
+/* Navigation Buttons */
+.page button {
+    background-color: #ff9a85; /* Cam đào */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    margin: 0 5px;
+    transition: background-color 0.3s ease;
+}
+
+.page button:hover {
+    background-color: #ff7f6e;
+}
+
+/* Music Control Button */
+.music-button {
+    background-color: #a742bc; /* Tím */
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: inline-flex;
+    align-items: center;
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.music-button:hover {
+    background-color: #8c32a0;
+    transform: translateY(-2px);
+}
+
+.music-button .icon {
+    margin-right: 8px;
+    font-size: 1.3em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .flipbook-wrapper {
+        width: 90vw;
+        height: calc(90vw * 0.75); /* Tỷ lệ 4:3 */
+    }
+    h1 {
+        font-size: 2.2em;
+    }
+    p {
+        font-size: 1em;
+    }
+    .page h2 {
+        font-size: 1.5em;
+    }
+    .page img {
+        max-height: 60%;
+    }
+    .music-button {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .birthday-container {
+        padding: 20px 25px;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    p {
+        font-size: 0.9em;
+    }
+    .page h2 {
+        font-size: 1.2em;
+    }
+    .page button {
+        padding: 8px 15px;
+        font-size: 0.8em;
+    }
+    .flipbook-wrapper {
+        height: calc(90vw * 1.2); /* Tỷ lệ dọc hơn cho di động */
+    }
+}

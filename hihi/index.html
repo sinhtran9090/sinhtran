@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mừng Sinh Nhật 31! - Sách Ảnh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-decor"></div> <div class="birthday-container">
+        <h1>Mừng Sinh Nhật Tuổi 31!</h1>
+        <p>Chúc Anh Duy một tuổi mới tràn đầy niềm vui và hạnh phúc!</p>
+
+        <div class="flipbook-wrapper">
+            <div class="flipbook">
+                <div class="page cover-page active" data-page="1">
+                    <h2>Sinh Nhật Tuổi 31 </h2>
+                    <img src="a3.jpg" alt="Ảnh Bìa Sinh Nhật">
+                    <button class="next-page-btn">Bắt đầu</button>
+                </div>
+                
+                <div class="page" data-page="2">
+                    <img src="a2.jpg" alt="Ảnh Kỷ Niệm 1">
+                    <p>Khoảnh khắc đáng yêu từ những năm tháng đầu đời!</p>
+                    <button class="prev-page-btn">Trở lại</button>
+                    <button class="next-page-btn">Tiếp theo</button>
+                </div>
+
+                <div class="page" data-page="3">
+                    <img src="a4.jpg" alt="Ảnh Kỷ Niệm 2">
+                    <p> Bao nhiêu kỷ niệm tuyệt vời!</p>
+                    <button class="prev-page-btn">Trở lại</button>
+                    <button class="next-page-btn">Tiếp theo</button>
+                </div>
+
+                <div class="page" data-page="4">
+                    <img src="a6.jpg" alt="Ảnh Kỷ Niệm 3">
+                    <p>Chúc Anh luôn rạng rỡ và thành công trên con đường sắp tới!</p>
+                    <button class="prev-page-btn">Trở lại</button>
+                    <button class="next-page-btn">Tiếp theo</button>
+                </div>
+
+                <div class="page" data-page="5">
+                    <img src="a5.jpg" alt="Ảnh Kỷ Niệm 4">
+                    <h2>Gửi đến Anh những lời chúc tốt đẹp nhất!</h2>
+                    <p>Hãy sống hết mình và tận hưởng tuổi 31 nhé!</p>
+                    <button class="prev-page-btn">Trở lại</button>
+                    <button class="next-page-btn end-page-btn">Kết thúc</button>
+                </div>
+
+            </div>
+        </div>
+        
+        <audio controls autoplay>
+             <source src="abc.mp3" type="audio/mpeg">
+             Trình duyệt của bạn không hỗ trợ phần tử audio.
+        </audio>
+        <button id="music-toggle" class="music-button">
+            <span class="icon">&#9836;</span> Phát Nhạc
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
